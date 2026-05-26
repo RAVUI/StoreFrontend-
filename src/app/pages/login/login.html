@@ -1,0 +1,80 @@
+<div class="auth-container">
+
+  <div class="glass-card">
+
+    <div class="brand-section">
+
+      <h1>StoreFlow</h1>
+
+      <p>
+        Smart inventory and user management platform
+        for modern businesses.
+      </p>
+
+    </div>
+
+    <div class="form-section">
+
+      <h2>Welcome Back</h2>
+
+      <p class="sub-text">
+        Login to continue
+      </p>
+
+      <div class="input-group">
+
+        <label>Email</label>
+
+        <input
+          type="email"
+          placeholder="Enter your email"
+          [(ngModel)]="loginData.email">
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Password</label>
+
+        <div class="password-box">
+
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Enter your password"
+            [(ngModel)]="loginData.password">
+
+          <span
+            class="toggle-password"
+            (click)="showPassword = !showPassword">
+
+            {{showPassword ? 'Hide' : 'Show'}}
+
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        class="auth-btn"
+        (click)="login()">
+
+        Login
+
+      </button>
+
+      <p class="switch-text">
+
+        Don't have an account?
+
+        <span routerLink="/register">
+          Register
+        </span>
+
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

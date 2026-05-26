@@ -1,0 +1,64 @@
+<div class="home-container">
+
+  <div class="top-bar">
+
+    <h1>StoreFlow</h1>
+
+    <button routerLink="/cart">
+      Cart
+    </button>
+
+  </div>
+
+  <div class="filter-section">
+
+    <button
+      *ngFor="let category of categories"
+
+      [class.active]="selectedCategory === category"
+
+      (click)="filterProducts(category)">
+
+      {{category}}
+
+    </button>
+
+  </div>
+
+  <div
+  class="skeleton-grid"
+  *ngIf="loading">
+
+  <div
+    class="skeleton-card"
+    *ngFor="let item of [1,2,3,4,5,6]">
+
+  </div>
+
+</div>
+
+  <div
+  class="products-grid"
+  *ngIf="!loading && filteredProducts.length > 0">
+
+  <app-product-card
+
+    *ngFor="let product of filteredProducts"
+
+    [product]="product">
+
+  </app-product-card>
+
+</div>
+
+  <div
+    class="no-products"
+    *ngIf="!loading && filteredProducts.length === 0">
+
+    <p>
+      No products found in this category.
+    </p>
+
+  </div>
+
+</div>

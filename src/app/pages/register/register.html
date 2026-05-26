@@ -1,0 +1,123 @@
+<div class="auth-container">
+
+  <div class="glass-card">
+
+    <div class="brand-section">
+
+      <h1>Create Account</h1>
+
+      <p>
+        Join StoreFlow and manage your business smarter.
+      </p>
+
+    </div>
+
+    <div class="form-section">
+
+      <h2>Register</h2>
+
+      <p class="sub-text">
+        Create your account
+      </p>
+
+      <div class="input-group">
+
+        <label>Name</label>
+
+        <input
+  type="text"
+  placeholder="Enter name"
+  [(ngModel)]="registerData.name">
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Email</label>
+
+        <input
+          type="email"
+          placeholder="Enter email"
+          [(ngModel)]="registerData.email">
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Password</label>
+
+        <div class="password-box">
+
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Enter password"
+            [(ngModel)]="registerData.password">
+
+          <span
+            class="toggle-password"
+            (click)="showPassword = !showPassword">
+
+            {{showPassword ? 'Hide' : 'Show'}}
+
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="input-group">
+
+        <label>Confirm Password</label>
+        <div class="password-box">
+
+        <input
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            placeholder="Confirm password"
+            [(ngModel)]="confirmPassword">
+
+          <span
+            class="toggle-password"
+            (click)="showConfirmPassword = !showConfirmPassword">
+
+            {{showConfirmPassword ? 'Hide' : 'Show'}}
+
+        </span>
+          
+
+      </div>
+
+      <button
+        class="auth-btn"
+
+        (click)="register()"
+
+        [disabled]="
+            registerData.password !== confirmPassword ||
+            isLoading
+        ">
+
+        <span *ngIf="!isLoading">
+            Register
+        </span>
+
+        <span *ngIf="isLoading">
+            • • •
+        </span>
+
+      </button>
+
+      <p class="switch-text">
+
+        Already have an account?
+
+        <span routerLink="/login">
+          Login
+        </span>
+
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

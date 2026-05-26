@@ -1,0 +1,34 @@
+<div class="product-card">
+
+  <img
+  [src]="
+    product.imageBase64
+    ? 'data:image/png;base64,' + product.imageBase64
+    : 'https://via.placeholder.com/300'
+  ">
+  <div class="content">
+
+    <h3>
+      {{product.productName}}
+    </h3>
+
+    <p class="price">
+      ₹ {{product.price}}
+    </p>
+
+    <span
+      class="stock"
+
+      [class.out]="!product.inStock">
+
+      {{product.inStock ? 'In Stock' : 'Out of Stock'}}
+
+    </span>
+
+    <button>
+      Add To Cart
+    </button>
+
+  </div>
+
+</div>
