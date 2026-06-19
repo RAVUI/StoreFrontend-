@@ -1,0 +1,57 @@
+<div class="dialog-backdrop">
+
+  <div class="dialog">
+
+    <h2>
+      {{ isEdit ? 'Edit Product' : 'Create Product' }}
+    </h2>
+
+    <input
+      type="text"
+      placeholder="Product Name"
+      [(ngModel)]="productName">
+
+    <textarea
+      placeholder="Description"
+      [(ngModel)]="description">
+    </textarea>
+
+    <input
+      type="text"
+      placeholder="Category"
+      [(ngModel)]="category">
+
+    <input
+      type="number"
+      placeholder="Price"
+      [(ngModel)]="price">
+
+    <label>
+
+      <input
+        type="checkbox"
+        [(ngModel)]="inStock">
+
+      In Stock
+
+    </label>
+
+    <input
+      type="file"
+      (change)="onFileSelected($event)">
+
+    <div class="actions">
+
+      <button (click)="save()">
+        Save
+      </button>
+
+      <button (click)="closeDialog()">
+        Cancel
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

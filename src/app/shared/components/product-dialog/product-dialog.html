@@ -1,1 +1,74 @@
-<p>product-dialog works!</p>
+<div class="dialog-overlay">
+
+  <div class="dialog-card">
+
+    <button
+      class="close-btn"
+      (click)="close.emit()">
+
+      ✕
+
+    </button>
+
+    <div class="image-section">
+
+      <img
+
+        [src]="
+          product.imageBase64
+          ? 'data:image/png;base64,' + product.imageBase64
+          : 'https://placehold.co/600x600'
+        "
+
+        alt="product">
+
+    </div>
+
+    <div class="content-section">
+
+      <span class="category">
+        {{product.category}}
+      </span>
+
+      <h1>
+        {{product.productName}}
+      </h1>
+
+      <p class="description">
+        {{product.description}}
+      </p>
+
+      <div class="price-row">
+
+        <h2>
+          ₹ {{product.price}}
+        </h2>
+
+        <span
+          class="stock"
+
+          [class.out]="!product.inStock">
+
+          {{product.inStock
+            ? 'In Stock'
+            : 'Out Of Stock'}}
+
+        </span>
+
+      </div>
+
+      <div class="bottom-section">
+
+        <button class="cart-btn">
+
+          Add To Cart
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

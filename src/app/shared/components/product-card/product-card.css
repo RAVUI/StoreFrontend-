@@ -74,3 +74,52 @@
 
   cursor: pointer;
 }
+.product-qty{
+
+  margin-top:15px;
+
+  justify-content:center;
+
+}
+
+.product-qty button{
+
+  width:40px;
+
+  height:40px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:#2563eb;
+
+  color:white;
+
+  font-size:20px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:.25s;
+
+}
+
+.product-qty button:hover{
+
+  transform:scale(1.08);
+
+}
+
+.product-qty span{
+
+  color:white;
+
+  font-size:18px;
+
+  min-width:30px;
+
+  text-align:center;
+
+}

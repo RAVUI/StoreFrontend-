@@ -1,0 +1,89 @@
+<div class="layout-container">
+
+  <nav class="navbar">
+
+    <div
+      class="logo"
+      routerLink="/">
+
+      StoreFlow
+
+    </div>
+
+    <div class="nav-actions">
+
+      <button
+
+        class="cart-btn"
+
+        (click)="goToCart()">
+
+        🛒
+
+      </button>
+
+      <div class="user-section">
+
+        <div
+          class="avatar"
+          (click)="togglePopover($event)">
+
+          {{ getAvatarLetter() }}
+
+        </div>
+
+        <div
+
+          class="popover"
+
+          *ngIf="showPopover">
+
+          <h3>
+            {{userName}}
+          </h3>
+
+          <p>
+            {{userEmail}}
+          </p>
+
+          <button
+
+            *ngIf="!isLoggedIn"
+
+            routerLink="/login"
+
+            class="login-btn">
+
+            Login
+
+          </button>
+
+          <button
+
+            *ngIf="isLoggedIn"
+
+            (click)="logout()"
+
+            class="logout-btn">
+
+            Logout
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <div class="page-content">
+
+    <router-outlet>
+
+    </router-outlet>
+
+  </div>
+
+</div>

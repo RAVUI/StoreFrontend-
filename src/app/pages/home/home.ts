@@ -1,25 +1,65 @@
-import { Component, inject, OnInit } from '@angular/core';
+import {
+  Component,
+  inject,
+  OnInit,
+  ChangeDetectorRef
+} from '@angular/core';
+
 import { CommonModule } from '@angular/common';
+
+import {
+  Router,
+  RouterLink  
+} from '@angular/router';
 
 import { ProductService } from '../../services/product.service';
 
 import { ProductModel } from '../../models/product.model';
-
 import { ProductCard } from '../../shared/components/product-card/product-card';
+import { ProductDialog } from '../../shared/components/product-dialog/product-dialog';
+
+import { AuthService } from '../../services/auth.service';
+import {ProductFormDialog}from '../../shared/components/product-form-dialog/product-form-dialog';
 
 @Component({
   selector: 'app-home',
+
+  standalone: true,
+
   imports: [
     CommonModule,
-    ProductCard
+    ProductCard,
+    ProductDialog,
+    ProductFormDialog,
   ],
+
   templateUrl: './home.html',
+
   styleUrl: './home.css'
 })
 export class Home implements OnInit {
+deleteProduct($event: ProductModel) {
+throw new Error('Method not implemented.');
+}
 
-  private productService = inject(ProductService);
+  private productService =
+  inject(ProductService);
 
+  private authService =
+  inject(AuthService);
+
+  private router =
+  inject(Router);
+
+  private cdr =
+  inject(ChangeDetectorRef);
+
+  showProductForm = false;
+
+  editingProduct?:
+  ProductModel;
+
+  isAdmin = false;
   products: ProductModel[] = [];
 
   filteredProducts: ProductModel[] = [];
@@ -30,66 +70,292 @@ export class Home implements OnInit {
 
   loading = true;
 
+  showPopover = false;
+  isDeleting = false;
+
+  selectedProduct?: ProductModel;
+
+  showDialog = false;
+  showDeleteDialog = false;
+  productToDelete?: ProductModel;
+  
+  userName = 'Guest User';
+
+  userEmail =
+  'guest@storeflow.com';
+
+  isLoggedIn = false;
+
   ngOnInit(): void {
 
+    const user =
+    this.authService.getUser();
+
+    this.isAdmin =
+    user?.role === 'Admin';
     this.getProducts();
 
   }
 
-  getProducts() {
+  getProducts(){
 
-  this.productService.getProducts()
+    this.loading = true;
+
+    this.productService
+    .getProducts()
+    .subscribe({
+
+      next: (response) => {
+
+        console.log(
+          'Products:',
+          response
+        );
+
+        this.products =
+        [...response];
+
+        this.filteredProducts =
+        [...response];
+
+        const normalizedMap =
+        new Map<string,string>();
+
+        response.forEach(product => {
+
+          const normalized =
+
+            product.category
+            .trim()
+            .toLowerCase();
+
+          if(
+            !normalizedMap.has(
+              normalized
+            )
+          ){
+
+            normalizedMap.set(
+
+              normalized,
+
+              product.category
+              .trim()
+
+            );
+
+          }
+
+        });
+
+        this.categories = [
+
+          'All',
+
+          ...normalizedMap.values()
+
+        ];
+
+        this.loading = false;
+
+        setTimeout(() => {
+
+          this.cdr.detectChanges();
+
+        });
+
+      },
+
+      error: (error) => {
+
+        console.error(error);
+
+        this.loading = false;
+
+        this.cdr.detectChanges();
+
+      }
+
+    });
+
+  }
+
+  filterProducts(
+    category: string
+  ){
+
+    this.selectedCategory =
+    category;
+
+    if(category === 'All'){
+
+      this.filteredProducts =
+      [...this.products];
+
+      return;
+
+    }
+
+    const normalizedCategory =
+
+      category
+      .trim()
+      .toLowerCase();
+
+    this.filteredProducts =
+
+      this.products.filter(
+
+        product =>
+
+          product.category
+          .trim()
+          .toLowerCase()
+
+          ===
+
+          normalizedCategory
+
+      );
+
+  }
+
+  openCreateDialog(){
+
+  this.editingProduct =
+  undefined;
+
+  this.showProductForm =
+  true;
+
+}
+
+openEditDialog(
+  product: ProductModel
+){
+
+  this.editingProduct =
+  product;
+
+  this.showProductForm =
+  true;
+
+}
+
+closeProductForm(){
+
+  this.showProductForm =
+  false;
+
+}
+
+reloadProducts(){
+
+  this.showProductForm =
+  false;
+
+  this.products = [];
+
+  this.filteredProducts = [];
+
+  this.productService['productsCache'] = [];
+
+  this.getProducts();
+
+}
+
+confirmDelete(){
+
+  if(!this.productToDelete){
+
+    return;
+
+  }
+
+  this.isDeleting = true;
+
+  this.productService
+  .deleteProduct(
+    this.productToDelete.id
+  )
   .subscribe({
 
-    next: (response) => {
+    next: () => {
 
-      console.log(response);
+      this.isDeleting = false;
 
-      this.products = response;
+      this.showDeleteDialog = false;
 
-      this.filteredProducts = response;
+      this.productToDelete = undefined;
 
-      this.categories = [
+      this.reloadProducts();
 
-        'All',
-
-        ...new Set(
-          response.map(x => x.category)
-        )
-
-      ];
-
-      this.loading = false;
+      this.cdr.detectChanges();
 
     },
 
     error: (error) => {
 
-      console.log(error);
+      console.error(error);
 
-      this.loading = false;
+      this.isDeleting = false;
 
     }
 
   });
 
 }
-  filterProducts(category: string) {
 
-    this.selectedCategory = category;
+cancelDelete(){
 
-    if (category === 'All') {
+  if(this.isDeleting){
 
-      this.filteredProducts = this.products;
+    return;
 
-      return;
+  }
 
-    }
+  this.showDeleteDialog = false;
 
-    this.filteredProducts =
-      this.products.filter(
-        x => x.category === category
-      );
+  this.productToDelete = undefined;
+
+}
+
+openDeleteDialog(
+  product: ProductModel
+){
+
+  this.productToDelete =
+  product;
+
+  this.showDeleteDialog =
+  true;
+
+}
+
+  openDialog(
+    product: ProductModel
+  ){
+
+    this.selectedProduct =
+    product;
+
+    this.showDialog = true;
+
+  }
+
+  closeDialog(){
+
+    this.showDialog = false;
+
+  }
+
+  Logout(){
+
+    this.authService.logout();
+
+    this.router.navigate([
+      '/login'
+    ]);
 
   }
 

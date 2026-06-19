@@ -1,64 +1,160 @@
 <div class="home-container">
 
-  <div class="top-bar">
-
-    <h1>StoreFlow</h1>
-
-    <button routerLink="/cart">
-      Cart
-    </button>
-
-  </div>
-
   <div class="filter-section">
 
     <button
       *ngFor="let category of categories"
-
       [class.active]="selectedCategory === category"
-
       (click)="filterProducts(category)">
 
-      {{category}}
+      {{ category }}
 
     </button>
 
   </div>
 
   <div
-  class="skeleton-grid"
-  *ngIf="loading">
+    class="admin-toolbar"
+    *ngIf="isAdmin">
 
-  <div
-    class="skeleton-card"
-    *ngFor="let item of [1,2,3,4,5,6]">
+    <button
+      class="create-btn"
+      (click)="openCreateDialog()">
+
+      Create Product
+
+    </button>
 
   </div>
 
-</div>
+  <div
+    class="skeleton-grid"
+    *ngIf="loading">
+
+    <div
+      class="skeleton-card"
+      *ngFor="let item of [1,2,3,4,5,6,7,8]">
+
+    </div>
+
+  </div>
 
   <div
-  class="products-grid"
-  *ngIf="!loading && filteredProducts.length > 0">
+    class="products-grid"
+    *ngIf="
+      !loading &&
+      filteredProducts.length > 0
+    ">
 
-  <app-product-card
+    <app-product-card
 
-    *ngFor="let product of filteredProducts"
+      *ngFor="
+        let product of
+        filteredProducts
+      "
 
-    [product]="product">
+      [product]="product"
 
-  </app-product-card>
+      (productClick)="openDialog($event)"
 
-</div>
+      (editClick)="openEditDialog($event)"
+
+      (deleteClick)="openDeleteDialog($event)">
+
+    </app-product-card>
+
+  </div>
+
+  <app-product-form-dialog
+
+    *ngIf="showProductForm"
+
+    [product]="editingProduct"
+
+    (close)="closeProductForm()"
+
+    (saved)="reloadProducts()">
+
+  </app-product-form-dialog>
+
+  <app-product-dialog
+
+    *ngIf="
+      showDialog &&
+      selectedProduct
+    "
+
+    [product]="selectedProduct"
+
+    (close)="closeDialog()">
+
+  </app-product-dialog>
+
+  <p
+    *ngIf="
+      !loading &&
+      filteredProducts.length === 0
+    ">
+
+    No products found in this category.
+
+  </p>
 
   <div
-    class="no-products"
-    *ngIf="!loading && filteredProducts.length === 0">
+  class="delete-backdrop"
+  *ngIf="showDeleteDialog">
+
+  <div class="delete-dialog">
+
+    <h2>
+      Delete Product
+    </h2>
 
     <p>
-      No products found in this category.
+
+      Are you sure you want to delete
+
+      <strong>
+        {{ productToDelete?.productName }}
+      </strong>
+
+      ?
+
     </p>
 
+    <span>
+      This action cannot be undone.
+    </span>
+
+    <div class="delete-actions">
+
+      <button
+        class="cancel-btn"
+        (click)="cancelDelete()">
+
+        Cancel
+
+      </button>
+
+      <button
+  class="delete-btn"
+  [disabled]="isDeleting"
+  (click)="confirmDelete()">
+
+  <span *ngIf="!isDeleting">
+    Delete
+  </span>
+
+  <span *ngIf="isDeleting">
+    Deleting...
+  </span>
+
+</button>
+
+    </div>
+
   </div>
+
+</div>
 
 </div>

@@ -25,9 +25,62 @@
 
     </span>
 
-    <button>
-      Add To Cart
-    </button>
+    <div
+  class="admin-actions"
+  *ngIf="isAdmin">
+
+  <button
+    (click)="editProduct()">
+
+    Edit
+
+  </button>
+
+  <button
+    (click)="deleteProduct()">
+
+    Delete
+
+  </button>
+
+</div>
+
+    <div *ngIf="getQuantity() === 0">
+
+  <button
+    class="cart-btn"
+    (click)="addToCart()">
+
+    Add To Cart
+
+  </button>
+
+</div>
+
+<div
+  class="quantity-box product-qty"
+  *ngIf="getQuantity() > 0">
+
+  <button
+    (click)="decreaseQuantity()">
+
+    −
+
+  </button>
+
+  <span>
+    {{ getQuantity() }}
+  </span>
+
+  <button
+    (click)="increaseQuantity()">
+
+    +
+
+  </button>
+
+</div>
+    
 
   </div>
 

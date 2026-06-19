@@ -5,25 +5,57 @@ import {
   HttpHeaders
 } from '@angular/common/http';
 
-import { Observable } from 'rxjs';
+import {
+  Observable,
+  of
+} from 'rxjs';
 
-import { environment } from '../../../src/environment';
+import {
+  shareReplay,
+  tap
+} from 'rxjs/operators';
 
-import { ProductModel } from '../models/product.model';
+import { environment }
+from '../../../src/environment';
+
+import { ProductModel }
+from '../models/product.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
 
-  private http = inject(HttpClient);
+  private http =
+  inject(HttpClient);
 
-  baseUrl = `${environment.apiUrl}/product`;
+  baseUrl =
+  `${environment.apiUrl}/product`;
 
-  getProducts(): Observable<ProductModel[]> {
+  private productsCache:
+  ProductModel[] = [];
 
-    return this.http.get<ProductModel[]>(
-      this.baseUrl
+  getProducts():
+  Observable<ProductModel[]> {
+
+    if(this.productsCache.length > 0){
+
+      return of(this.productsCache);
+
+    }
+
+    return this.http
+    .get<ProductModel[]>(this.baseUrl)
+    .pipe(
+
+      tap(products => {
+
+        this.productsCache = products;
+
+      }),
+
+      shareReplay(1)
+
     );
 
   }
@@ -74,14 +106,16 @@ export class ProductService {
 
   }
 
-  private getAuthHeaders(): HttpHeaders {
+  private getAuthHeaders():
+  HttpHeaders {
 
     const token =
-      localStorage.getItem('token');
+    localStorage.getItem('token');
 
     return new HttpHeaders({
 
-      Authorization: `Bearer ${token}`
+      Authorization:
+      `Bearer ${token}`
 
     });
 

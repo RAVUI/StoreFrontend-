@@ -16,9 +16,11 @@ import { LoginModel } from '../../models/login.model';
 })
 export class Login {
 
-  private authService = inject(AuthService);
+  private authService =
+  inject(AuthService);
 
-  private router = inject(Router);
+  private router =
+  inject(Router);
 
   showPassword = false;
 
@@ -33,10 +35,14 @@ export class Login {
 
   login() {
 
-    if (!this.loginData.email ||
-        !this.loginData.password) {
+    if (
+      !this.loginData.email ||
+      !this.loginData.password
+    ) {
 
-      alert('Please fill all fields');
+      alert(
+        'Please fill all fields'
+      );
 
       return;
 
@@ -44,26 +50,47 @@ export class Login {
 
     this.isLoading = true;
 
-    this.authService.login(this.loginData)
+    this.authService
+    .login(this.loginData)
     .subscribe({
 
       next: (response: any) => {
 
-        console.log(response);
+        this.authService
+        .saveToken(response.token);
 
-        this.authService.saveToken(response.token);
+        this.authService
+        .getCurrentUser()
+        .subscribe({
 
-        this.isLoading = false;
+          next: (user) => {
 
-        alert('Login Success');
+            this.authService
+            .saveUser(user);
 
-        this.router.navigate(['/']);
+            this.isLoading = false;
+
+            this.router.navigate([
+              '/'
+            ]);
+
+          },
+
+          error: () => {
+
+            this.isLoading = false;
+
+            alert(
+              'Unable to load user details'
+            );
+
+          }
+
+        });
 
       },
 
       error: (error: any) => {
-
-        console.log(error);
 
         this.isLoading = false;
 

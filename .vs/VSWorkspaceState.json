@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\.angular",
+    "\\public",
+    "\\src",
+    "\\src\\app",
+    "\\src\\app\\guards",
+    "\\src\\app\\interceptors",
+    "\\src\\app\\layouts"
+  ],
+  "PreviewInSolutionExplorer": false
+}

@@ -1,0 +1,210 @@
+.layout-container{
+
+  min-height: 100vh;
+
+  background:
+  radial-gradient(
+    circle at top left,
+    #1e3a8a,
+    #0f172a 35%
+  ),
+
+  radial-gradient(
+    circle at bottom right,
+    #581c87,
+    #111827 35%
+  );
+}
+
+.navbar{
+
+  height: 80px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 0 30px;
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 1000;
+
+  backdrop-filter: blur(20px);
+
+  background:
+  rgba(15,23,42,0.85);
+
+  border-bottom:
+  1px solid rgba(
+    255,
+    255,
+    255,
+    0.08
+  );
+}
+
+.logo{
+
+  font-size: 30px;
+
+  font-weight: 700;
+
+  color: white;
+
+  cursor: pointer;
+}
+
+.nav-actions{
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+.cart-btn{
+
+  width: 50px;
+
+  height: 50px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  background:
+  rgba(
+    255,
+    255,
+    255,
+    0.08
+  );
+
+  color: white;
+
+  font-size: 18px;
+}
+
+.user-section{
+
+  position: relative;
+}
+
+.avatar{
+
+  width: 50px;
+
+  height: 50px;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: bold;
+
+  background:
+  linear-gradient(
+    to right,
+    #2563eb,
+    #7c3aed
+  );
+}
+
+.popover{
+
+  position: absolute;
+
+  right: 0;
+
+  top: 65px;
+
+  width: 250px;
+
+  padding: 20px;
+
+  border-radius: 20px;
+
+  backdrop-filter: blur(20px);
+
+  background:
+  rgba(
+    15,
+    23,
+    42,
+    0.95
+  );
+
+  box-shadow:
+  0 15px 40px
+  rgba(
+    0,
+    0,
+    0,
+    0.4
+  );
+}
+
+.popover h3{
+
+  color: white;
+
+  margin-bottom: 10px;
+}
+
+.popover p{
+
+  color: #94a3b8;
+
+  margin-bottom: 20px;
+}
+
+.login-btn,
+.logout-btn{
+
+  width: 100%;
+
+  border: none;
+
+  padding: 12px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  color: white;
+}
+
+.login-btn{
+
+  background:
+  #2563eb;
+}
+
+.logout-btn{
+
+  background:
+  #dc2626;
+}
+
+.page-content{
+
+  padding: 20px;
+}

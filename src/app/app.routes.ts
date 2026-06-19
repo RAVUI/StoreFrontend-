@@ -5,31 +5,36 @@ import { Register } from './pages/register/register';
 import { Dashboard } from './pages/dashboard/dashboard';
 import { Home } from './pages/home/home';
 import { Cart } from './pages/cart/cart';
+import { MainLayout } from './layouts/main-layout/main-layout';
 
 export const routes: Routes = [
 
   {
-    path: '',
-    component: Home
-  },
+  path: '',
+  component: MainLayout,
+  children: [
 
-  {
-    path: 'login',
-    component: Login
-  },
+    {
+      path: '',
+      component: Home
+    },
 
-  {
-    path: 'register',
-    component: Register
-  },
+    {
+      path: 'cart',
+      component: Cart
+    }
 
-  {
-    path: 'cart',
-    component: Cart
-  },
-  {
-    path: 'dashboard',
-    component: Dashboard
-  }
+  ]
+},
+
+{
+  path: 'login',
+  component: Login
+},
+
+{
+  path: 'register',
+  component: Register
+}
 
 ];
